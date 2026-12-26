@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>كشك كافتيريا الجامعة - طلب ذاتي</title>
+  <title>BREW BETWEEN - University Kiosk</title>
   <style>
     :root {
-      --bg: #f6f1e7;
+      --bg: #f7f3eb;
       --card: #ffffff;
-      --primary: #4e2a23;
-      --accent: #d4b876;
-      --text: #2c1e1a;
-      --muted: #6e5c56;
+      --primary: #3d2c2e;
+      --accent: #d4a373;
+      --text: #2b1c1d;
+      --muted: #6c585c;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
     }
 
     body {
@@ -27,24 +27,43 @@
       min-height: 100vh;
     }
 
+    /* الهوية البصرية للشعار */
     header {
-      background-color: var(--primary);
-      color: #fff;
+      background-color: var(--card);
+      border-bottom: 2px solid var(--accent);
       padding: 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
 
-    header h1 {
-      font-size: 1.25rem;
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+
+    .brand span {
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: bold;
     }
 
     .cart-btn {
-      background-color: var(--accent);
-      color: var(--primary);
+      background-color: var(--primary);
+      color: #fff;
       border: none;
-      padding: 8px 16px;
+      padding: 10px 20px;
       border-radius: 8px;
       font-weight: bold;
       cursor: pointer;
@@ -62,30 +81,35 @@
     }
 
     /* صفحة الترحيب */
-    .welcome-box {
+    .welcome-container {
       background: var(--card);
       border-radius: 16px;
       padding: 48px 24px;
       text-align: center;
       margin-top: 40px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
     }
 
-    .welcome-box h2 {
-      font-size: 2rem;
+    .welcome-logo {
+      font-size: 3rem;
       color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .welcome-container h2 {
+      font-size: 2rem;
       margin-bottom: 12px;
     }
 
-    .welcome-box p {
+    .welcome-container p {
       color: var(--muted);
       font-size: 1.1rem;
       margin-bottom: 32px;
     }
 
     .btn-primary {
-      background-color: var(--primary);
-      color: #fff;
+      background-color: var(--accent);
+      color: var(--primary);
       border: none;
       padding: 14px 32px;
       border-radius: 10px;
@@ -94,23 +118,24 @@
       cursor: pointer;
     }
 
-    .btn-primary:hover {
-      opacity: 0.92;
+    /* قائمة المشروبات */
+    .menu-header {
+      margin-bottom: 20px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 10px;
     }
 
-    /* قائمة المشروبات */
     .menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 16px;
-      margin-top: 20px;
     }
 
     .item-card {
       background: var(--card);
       border-radius: 12px;
       padding: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -147,14 +172,14 @@
       cursor: pointer;
     }
 
-    /* السلة */
+    /* السلة والتأكيد */
     .cart-item {
       background: var(--card);
       padding: 14px 18px;
       border-radius: 10px;
       margin-bottom: 10px;
       display: flex;
-      justify-content: space-between;
+      justify-content: between;
       align-items: center;
     }
 
@@ -166,42 +191,43 @@
       border-radius: 6px;
       cursor: pointer;
     }
-
-    .total-box {
-      margin-top: 20px;
-      font-size: 1.25rem;
-      font-weight: bold;
-      color: var(--primary);
-    }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>كشك كافتيريا الجامعة</h1>
+    <div class="brand">
+      <h1>BREW BETWEEN</h1>
+      <span>SPECIALTY COFFEE</span>
+    </div>
     <button class="cart-btn" onclick="showScreen('cart-screen')">السلة (<span id="cart-count">0</span>)</button>
   </header>
 
   <!-- 1. صفحة الترحيب -->
   <div id="welcome-screen" class="screen active">
-    <div class="welcome-box">
-      <h2>أهلاً بك في كافتيريا الجامعة</h2>
-      <p>اطلب قهوتك الطازجة بسرعة وبدون انتظار في الطابور</p>
+    <div class="welcome-container">
+      <div class="welcome-logo">☕</div>
+      <h2>أهلاً بك في BREW BETWEEN</h2>
+      <p>قهوة مختصة محضرة بعناية لتجعل يومك أفضل</p>
       <button class="btn-primary" onclick="showScreen('menu-screen')">ابدأ الطلب الآن</button>
     </div>
   </div>
 
   <!-- 2. صفحة المنيو -->
   <div id="menu-screen" class="screen">
-    <h2>قائمة المشروبات</h2>
+    <div class="menu-header">
+      <h2>قائمة المشروبات</h2>
+    </div>
     <div class="menu-grid" id="menu-container"></div>
   </div>
 
   <!-- 3. صفحة السلة -->
   <div id="cart-screen" class="screen">
-    <h2>سلة الطلبات</h2>
+    <h2>سلة طلباتك</h2>
     <div id="cart-items" style="margin-top: 16px;"></div>
-    <div class="total-box">المجموع: <span id="cart-total">0.00</span> JD</div>
+    <div style="margin-top: 20px; font-size: 1.25rem; font-weight: bold;">
+      المجموع: <span id="cart-total">0.00</span> JD
+    </div>
     <div style="margin-top: 20px; display: flex; gap: 10px;">
       <button class="btn-primary" onclick="checkout()">تأكيد الطلب</button>
       <button class="btn-select" onclick="showScreen('menu-screen')">العودة للقائمة</button>
@@ -210,23 +236,23 @@
 
   <!-- 4. صفحة التأكيد -->
   <div id="confirm-screen" class="screen">
-    <div class="welcome-box">
+    <div class="welcome-container">
       <h2>تم استلام طلبك بنجاح</h2>
-      <p>رقم طلبك: <strong id="order-number">#104</strong> — وقت الاستلام المتوقع: 5 دقائق</p>
+      <p>رقم طلبك: <strong id="order-number">#100</strong> — سيجهز قريباً</p>
       <button class="btn-primary" onclick="resetOrder()">طلب جديد</button>
     </div>
   </div>
 
   <script>
     const menuItems = [
-      { id: 1, name: "إسبريسو", desc: "جرعة مركزة من حبوب القهوة المحمصة طازجاً", price: 1.50 },
-      { id: 2, name: "أمريكانو", desc: "إسبريسو ممزوج بالماء الساخن لنكهة متوازنة", price: 1.75 },
-      { id: 3, name: "كابتشينو", desc: "إسبريسو مع حليب مبخر ورغوة كثيفة", price: 2.25 },
-      { id: 4, name: "كافيه لاتيه", desc: "حليب كريمي ناعم مع جرعة إسبريسو", price: 2.40 },
-      { id: 5, name: "سبانش لاتيه", desc: "لاتيه محلى بالحليب المكثف الغني", price: 2.75 },
-      { id: 6, name: "موكا شوكولاتة", desc: "مزيج الإسبريسو مع الشوكولاتة الداكنة والحليب", price: 2.80 },
-      { id: 7, name: "فلات وايت", desc: "إسبريسو مزدوج مع طبقة رقيقة من الحليب المخملي", price: 2.30 },
-      { id: 8, name: "آيس لاتيه", desc: "قهوة إسبريسو باردة مع حليب وثلج", price: 2.50 }
+      { id: 1, name: "هوت أمريكانو", desc: "إسبريسو غني مع ماء ساخن", price: 1.75 },
+      { id: 2, name: "آيس أمريكانو", desc: "إسبريسو مع ثلج وماء منعش", price: 2.00 },
+      { id: 3, name: "هوت سبانش لاتيه", desc: "لاتيه بالحليب المكثف الموزون", price: 2.75 },
+      { id: 4, name: "آيس سبانش لاتيه", desc: "مزيج السبانش البارد بثلج كثير", price: 3.00 },
+      { id: 5, name: "كورتادو", desc: "جرعة إسبريسو متوازنة مع حليب مبخر", price: 2.20 },
+      { id: 6, name: "فلات وايت", desc: "إسبريسو ناعم مع طبقة حليب مخملية", price: 2.30 },
+      { id: 7, name: "كابتشينو", desc: "رغوة غنية وحليب كريمي دافيء", price: 2.25 },
+      { id: 8, name: "آيس لاتيه", desc: "قهوة وحليب وثلج بنكهة مثالية", price: 2.50 }
     ];
 
     let cart = [];
@@ -241,7 +267,7 @@
           </div>
           <div class="item-footer">
             <span class="price">${item.price.toFixed(2)} JD</span>
-            <button class="btn-select" onclick="addToCart(${item.id})">اختيار</button>
+            <button class="btn-select" onclick="addToCart(${item.id})">إضافة</button>
           </div>
         </div>
       `).join("");
