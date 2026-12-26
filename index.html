@@ -1,451 +1,299 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BREW BETWEEN — University Self-Order Kiosk</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كشك كافتيريا الجامعة - طلب ذاتي</title>
   <style>
     :root {
-      --cream: #FDF9E2;
-      --burgundy: #681D2A;
-      --butter: #F5E9A6;
-      --espresso: #2D1115;
-      --border: rgba(45, 17, 21, 0.16);
+      --bg: #f6f1e7;
+      --card: #ffffff;
+      --primary: #4e2a23;
+      --accent: #d4b876;
+      --text: #2c1e1a;
+      --muted: #6e5c56;
     }
-    * { box-sizing: border-box; }
-    body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: var(--cream);
-      color: var(--espresso);
-      line-height: 1.5;
     }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--burgundy);
-      color: var(--cream);
-      padding: 14px 18px;
+      background-color: var(--primary);
+      color: #fff;
+      padding: 16px 24px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 2px 10px rgba(45,17,21,0.18);
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-title { font-weight: 800; letter-spacing: 0.04em; font-size: 18px; }
-    .brand-sub { font-size: 12px; color: var(--butter); }
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 13px;
-    }
-    .btn-butter { background: var(--butter); color: var(--espresso); }
-    .btn-burgundy { background: var(--burgundy); color: var(--cream); }
-    .btn-outline { background: transparent; color: var(--cream); border: 1px solid var(--butter); }
-    .container { max-width: 960px; margin: 0 auto; padding: 18px 16px 110px; }
-    .card {
-      background: #fffdf4;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-    .hero {
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 16px;
       align-items: center;
     }
-    @media (max-width: 680px) { .hero { grid-template-columns: 1fr; } }
-    .qr-box {
-      background: var(--butter);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
+
+    header h1 {
+      font-size: 1.25rem;
     }
-    .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .cat-btn {
-      background: var(--cream);
-      color: var(--espresso);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-weight: 700;
+
+    .cart-btn {
+      background-color: var(--accent);
+      color: var(--primary);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: bold;
       cursor: pointer;
-      font-size: 13px;
     }
-    .cat-btn.active { background: var(--burgundy); color: var(--cream); border-color: var(--burgundy); }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+    .screen {
+      display: none;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    /* صفحة الترحيب */
+    .welcome-box {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 48px 24px;
+      text-align: center;
+      margin-top: 40px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+
+    .welcome-box h2 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .welcome-box p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    /* قائمة المشروبات */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
     .item-card {
-      background: #fffdf4;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
     }
-    .item-name { font-weight: 800; font-size: 15px; }
-    .item-desc { font-size: 12px; opacity: 0.8; }
-    .price-row { display: flex; justify-content: space-between; align-items: center; }
-    .price { font-weight: 800; color: var(--burgundy); }
-    .mini-cart {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(920px, calc(100% - 24px));
-      background: var(--burgundy);
-      color: var(--cream);
-      border-radius: 16px;
-      padding: 12px 16px;
-      display: none;
-      align-items: center;
+
+    .item-card h3 {
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .item-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .item-footer {
+      display: flex;
       justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 10px 28px rgba(45,17,21,0.32);
-      z-index: 40;
-    }
-    .mini-cart.show { display: flex; }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(45,17,21,0.55);
-      display: none;
       align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
     }
-    .modal-backdrop.show { display: flex; }
-    .modal {
-      background: var(--cream);
-      color: var(--espresso);
-      border-radius: 18px;
-      width: min(560px, 100%);
-      max-height: 90vh;
-      overflow: auto;
-      padding: 20px;
+
+    .price {
+      font-weight: bold;
+      color: var(--primary);
     }
-    label { display: block; font-weight: 700; margin: 10px 0 4px; font-size: 13px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-family: inherit;
-    }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .chip {
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
+
+    .btn-select {
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
       cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
     }
-    .chip.selected { background: var(--burgundy); color: var(--cream); }
-    .toast {
-      position: fixed;
-      top: 74px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--espresso);
-      color: var(--butter);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13px;
-      display: none;
-      z-index: 60;
+
+    /* السلة */
+    .cart-item {
+      background: var(--card);
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .toast.show { display: block; }
-    .pill { display: inline-block; background: var(--butter); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-    .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+
+    .btn-remove {
+      background: #c0392b;
+      color: #fff;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .total-box {
+      margin-top: 20px;
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="brand">
-      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
-        <path d="M8 34V18a12 12 0 0 1 24 0v16" fill="none" stroke="#F5E9A6" stroke-width="2.2"/>
-        <path d="M13 24h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5v-5z" fill="#F5E9A6"/>
-      </svg>
-      <div>
-        <div class="brand-title">BREW BETWEEN</div>
-        <div class="brand-sub" id="hdrSub">كشك الطلب الذاتي الجامعي • استلام من الكاونتر</div>
-      </div>
-    </div>
-    <button class="btn btn-outline" id="langBtn" onclick="toggleLang()">EN</button>
+    <h1>كشك كافتيريا الجامعة</h1>
+    <button class="cart-btn" onclick="showScreen('cart-screen')">السلة (<span id="cart-count">0</span>)</button>
   </header>
 
-  <div class="toast" id="toast"></div>
-
-  <main class="container">
-    <section class="card hero" id="welcomeCard">
-      <div>
-        <span class="pill" id="prepBadge">وقت التحضير المتوقع: 2–7 دقائق</span>
-        <h1 style="margin:10px 0 6px; color:var(--burgundy);" id="heroTitle">استراحة تستحقها بين المحاضرات</h1>
-        <p style="margin:0 0 12px; font-size:14px;" id="heroDesc">
-          اطلب مشروبك أو وجبتك الخفيفة بنفسك، واختر الحليب مجاناً، وسجل اسمك والحساسيات ليحضّرها فريقنا وتستلمها من الكاونتر.
-        </p>
-        <button class="btn btn-burgundy" onclick="scrollToMenu()" id="startBtn">ابدأ الطلب الآن</button>
-      </div>
-      <div class="qr-box">
-        <svg width="108" height="108" viewBox="0 0 21 21" aria-label="QR Code">
-          <rect width="21" height="21" fill="#FDF9E2"/>
-          <path fill="#2D1115" d="M1 1h6v6H1zm1 1v4h4V2zm1 1h2v2H3zM14 1h6v6h-6zm1 1v4h4V2zm1 1h2v2h-2zM1 14h6v6H1zm1 1v4h4v-4zm1 1h2v2H3zm7-14h2v3h-2zm0 5h4v2h-4zm-6 3h3v2H4zm5 0h5v2H9zm7 0h4v3h-4zm-7 4h2v5H9zm4 1h3v2h-3zm4 2h3v3h-3z"/>
-        </svg>
-        <div style="font-size:12px; font-weight:700; margin-top:6px;" id="qrLabel">امسح لتصفح المنيو على جوالك</div>
-      </div>
-    </section>
-
-    <div class="cats" id="catsBar"></div>
-    <section class="grid-2" id="menuGrid"></section>
-  </main>
-
-  <div class="mini-cart" id="miniCart">
-    <div>
-      <strong id="miniCount">0 أصناف</strong> • <span id="miniTotal">0.00 JD</span>
-    </div>
-    <button class="btn btn-butter" onclick="openCheckout()" id="miniCheckoutBtn">إكمال الطلب</button>
-  </div>
-
-  <div class="modal-backdrop" id="customModal">
-    <div class="modal">
-      <h3 id="customTitle" style="margin-top:0; color:var(--burgundy);"></h3>
-      <label id="milkLabel">نوع الحليب (مجاني بالكامل)</label>
-      <select id="milkSelect">
-        <option value="كامل الدسم / Whole">كامل الدسم / Whole (+0.00 JD)</option>
-        <option value="خالي من اللاكتوز / Lactose-Free">خالي من اللاكتوز / Lactose-Free (+0.00 JD)</option>
-        <option value="شوفان / Oat">حليب شوفان / Oat (+0.00 JD)</option>
-        <option value="لوز / Almond">حليب لوز / Almond (+0.00 JD)</option>
-      </select>
-      <label id="noteLabel">ملاحظات للباريستا</label>
-      <textarea id="itemNote" rows="2" placeholder="مثال: ثلج أقل، بدون سكر، ساخن جداً"></textarea>
-      <div style="display:flex; gap:8px; margin-top:14px;">
-        <button class="btn btn-burgundy" style="flex:1;" onclick="confirmAddItem()" id="addToCartBtn">إضافة إلى السلة</button>
-        <button class="btn" style="border:1px solid var(--border);" onclick="closeModal('customModal')" id="cancelBtn">إلغاء</button>
-      </div>
+  <!-- 1. صفحة الترحيب -->
+  <div id="welcome-screen" class="screen active">
+    <div class="welcome-box">
+      <h2>أهلاً بك في كافتيريا الجامعة</h2>
+      <p>اطلب قهوتك الطازجة بسرعة وبدون انتظار في الطابور</p>
+      <button class="btn-primary" onclick="showScreen('menu-screen')">ابدأ الطلب الآن</button>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="checkoutModal">
-    <div class="modal">
-      <h3 style="margin-top:0; color:var(--burgundy);" id="checkoutTitle">مراجعة وتأكيد الطلب</h3>
-      <div id="cartList"></div>
+  <!-- 2. صفحة المنيو -->
+  <div id="menu-screen" class="screen">
+    <h2>قائمة المشروبات</h2>
+    <div class="menu-grid" id="menu-container"></div>
+  </div>
 
-      <label id="nameLabel">الطلب باسم مين؟ (إلزامي)</label>
-      <input type="text" id="customerName" placeholder="اكتب اسمك الثلاثي أو الأول" required />
-
-      <label id="allergyLabel">الحساسيات الغذائية</label>
-      <div class="chips" id="allergyChips">
-        <button type="button" class="chip" data-val="حساسية لاكتوز">حساسية لاكتوز</button>
-        <button type="button" class="chip" data-val="مكسرات">مكسرات</button>
-        <button type="button" class="chip" data-val="غلوتين">غلوتين</button>
-        <button type="button" class="chip" data-val="صويا">صويا</button>
-        <button type="button" class="chip" data-val="بدون حساسيات">بدون حساسيات</button>
-      </div>
-      <input type="text" id="otherAllergy" placeholder="حساسيات إضافية (اختياري)" style="margin-top:6px;" />
-
-      <label id="orderNoteLabel">ملاحظات عامة للطلب</label>
-      <textarea id="orderNote" rows="2" placeholder="أي ملاحظة إضافية لفريق التحضير"></textarea>
-
-      <label style="display:flex; align-items:center; gap:8px; margin-top:10px; cursor:pointer;">
-        <input type="checkbox" id="studentDiscount" style="width:auto;" onchange="renderCheckoutTotals()" />
-        <span id="discountText">خصم الطلاب الجامعي (15%)</span>
-      </label>
-
-      <div id="totalsBox" style="margin-top:12px; font-weight:700;"></div>
-
-      <div style="display:flex; gap:8px; margin-top:14px;">
-        <button class="btn btn-burgundy" style="flex:1;" onclick="submitOrder()" id="confirmOrderBtn">تأكيد الطلب</button>
-        <button class="btn" style="border:1px solid var(--border);" onclick="closeModal('checkoutModal')" id="backBtn">رجوع</button>
-      </div>
+  <!-- 3. صفحة السلة -->
+  <div id="cart-screen" class="screen">
+    <h2>سلة الطلبات</h2>
+    <div id="cart-items" style="margin-top: 16px;"></div>
+    <div class="total-box">المجموع: <span id="cart-total">0.00</span> JD</div>
+    <div style="margin-top: 20px; display: flex; gap: 10px;">
+      <button class="btn-primary" onclick="checkout()">تأكيد الطلب</button>
+      <button class="btn-select" onclick="showScreen('menu-screen')">العودة للقائمة</button>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="confirmModal">
-    <div class="modal" id="confirmBody"></div>
+  <!-- 4. صفحة التأكيد -->
+  <div id="confirm-screen" class="screen">
+    <div class="welcome-box">
+      <h2>تم استلام طلبك بنجاح</h2>
+      <p>رقم طلبك: <strong id="order-number">#104</strong> — وقت الاستلام المتوقع: 5 دقائق</p>
+      <button class="btn-primary" onclick="resetOrder()">طلب جديد</button>
+    </div>
   </div>
 
   <script>
-    const CATEGORIES = [
-      { id: "all", ar: "الكل (30)", en: "All (30)" },
-      { id: "hot", ar: "قهوة ساخنة (9)", en: "Hot Coffee (9)" },
-      { id: "cold", ar: "قهوة باردة (8)", en: "Iced Coffee (8)" },
-      { id: "sig", ar: "سيغنتشر (8)", en: "Signature (8)" },
-      { id: "food", ar: "أكل ومخبوزات (5)", en: "Food & Bakery (5)" }
+    const menuItems = [
+      { id: 1, name: "إسبريسو", desc: "جرعة مركزة من حبوب القهوة المحمصة طازجاً", price: 1.50 },
+      { id: 2, name: "أمريكانو", desc: "إسبريسو ممزوج بالماء الساخن لنكهة متوازنة", price: 1.75 },
+      { id: 3, name: "كابتشينو", desc: "إسبريسو مع حليب مبخر ورغوة كثيفة", price: 2.25 },
+      { id: 4, name: "كافيه لاتيه", desc: "حليب كريمي ناعم مع جرعة إسبريسو", price: 2.40 },
+      { id: 5, name: "سبانش لاتيه", desc: "لاتيه محلى بالحليب المكثف الغني", price: 2.75 },
+      { id: 6, name: "موكا شوكولاتة", desc: "مزيج الإسبريسو مع الشوكولاتة الداكنة والحليب", price: 2.80 },
+      { id: 7, name: "فلات وايت", desc: "إسبريسو مزدوج مع طبقة رقيقة من الحليب المخملي", price: 2.30 },
+      { id: 8, name: "آيس لاتيه", desc: "قهوة إسبريسو باردة مع حليب وثلج", price: 2.50 }
     ];
 
-    const ITEMS = [
-      ...Array.from({ length: 9 }, (_, i) => ({ id: "h"+i, cat: "hot", ar: `قهوة ساخنة ${i+1}`, en: `Hot Coffee ${i+1}`, price: (2.2 + i*0.2).toFixed(2), desc: "تحضير طازج للكشك الجامعي" })),
-      ...Array.from({ length: 8 }, (_, i) => ({ id: "c"+i, cat: "cold", ar: `قهوة باردة ${i+1}`, en: `Iced Coffee ${i+1}`, price: (2.6 + i*0.2).toFixed(2), desc: "مع ثلج نقي واسبريسو مزدوج" })),
-      ...Array.from({ length: 8 }, (_, i) => ({ id: "s"+i, cat: "sig", ar: `مشروب سيغنتشر ${i+1}`, en: `Signature Drink ${i+1}`, price: (3.0 + i*0.15).toFixed(2), desc: "وصفة خاصة بـ BREW BETWEEN" })),
-      ...Array.from({ length: 5 }, (_, i) => ({ id: "f"+i, cat: "food", ar: `مخبوزات / سناك ${i+1}`, en: `Bakery / Snack ${i+1}`, price: (1.8 + i*0.35).toFixed(2), desc: "مناسب للاستراحة بين المحاضرات" }))
-    ];
-
-    let lang = "ar", activeCat = "all", pendingItem = null, cart = [];
-
-    function toggleLang() {
-      lang = lang === "ar" ? "en" : "ar";
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-      document.getElementById("langBtn").textContent = lang === "ar" ? "EN" : "AR";
-      renderCats(); renderMenu(); updateMiniCart();
-    }
-
-    function scrollToMenu() {
-      document.getElementById("catsBar").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function renderCats() {
-      const bar = document.getElementById("catsBar");
-      bar.innerHTML = CATEGORIES.map(c =>
-        `<button class="cat-btn ${c.id === activeCat ? "active" : ""}" onclick="setCat('${c.id}')">${lang === "ar" ? c.ar : c.en}</button>`
-      ).join("");
-    }
-
-    function setCat(id) { activeCat = id; renderCats(); renderMenu(); }
+    let cart = [];
 
     function renderMenu() {
-      const list = activeCat === "all" ? ITEMS : ITEMS.filter(x => x.cat === activeCat);
-      document.getElementById("menuGrid").innerHTML = list.map(item => `
+      const container = document.getElementById("menu-container");
+      container.innerHTML = menuItems.map(item => `
         <div class="item-card">
           <div>
-            <div class="item-name">${lang === "ar" ? item.ar : item.en}</div>
-            <div class="item-desc">${item.desc}</div>
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
           </div>
-          <div class="price-row">
-            <span class="price">${item.price} JD</span>
-            <button class="btn btn-burgundy" onclick="openCustom('${item.id}')">${lang === "ar" ? "اختيار" : "Select"}</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function openCustom(id) {
-      pendingItem = ITEMS.find(x => x.id === id);
-      document.getElementById("customTitle").textContent = lang === "ar" ? pendingItem.ar : pendingItem.en;
-      document.getElementById("itemNote").value = "";
-      document.getElementById("customModal").classList.add("show");
-    }
-
-    function confirmAddItem() {
-      if (!pendingItem) return;
-      const milk = document.getElementById("milkSelect").value;
-      const note = document.getElementById("itemNote").value.trim();
-      cart.push({ ...pendingItem, milk, note });
-      closeModal("customModal");
-      updateMiniCart();
-      showToast((lang === "ar" ? "تمت إضافة " : "Added ") + (lang === "ar" ? pendingItem.ar : pendingItem.en));
-    }
-
-    function updateMiniCart() {
-      const bar = document.getElementById("miniCart");
-      if (!cart.length) { bar.classList.remove("show"); return; }
-      const total = cart.reduce((s, x) => s + parseFloat(x.price), 0).toFixed(2);
-      document.getElementById("miniCount").textContent = `${cart.length} ${lang === "ar" ? "أصناف" : "items"}`;
-      document.getElementById("miniTotal").textContent = `${total} JD`;
-      bar.classList.add("show");
-    }
-
-    function openCheckout() {
-      document.getElementById("cartList").innerHTML = cart.map((x, idx) => `
-        <div class="cart-row">
-          <div>
-            <strong>${lang === "ar" ? x.ar : x.en}</strong><br/>
-            <small>${x.milk}${x.note ? " • " + x.note : ""}</small>
-          </div>
-          <div>
-            ${x.price} JD
-            <button class="btn" style="padding:4px 8px; margin-right:6px;" onclick="removeItem(${idx})">✕</button>
+          <div class="item-footer">
+            <span class="price">${item.price.toFixed(2)} JD</span>
+            <button class="btn-select" onclick="addToCart(${item.id})">اختيار</button>
           </div>
         </div>
       `).join("");
-      renderCheckoutTotals();
-      document.getElementById("checkoutModal").classList.add("show");
     }
 
-    function removeItem(idx) {
-      cart.splice(idx, 1);
-      updateMiniCart();
-      if (!cart.length) closeModal("checkoutModal");
-      else openCheckout();
+    function addToCart(id) {
+      const item = menuItems.find(i => i.id === id);
+      cart.push(item);
+      updateCartUI();
     }
 
-    function renderCheckoutTotals() {
-      const sub = cart.reduce((s, x) => s + parseFloat(x.price), 0);
-      const disc = document.getElementById("studentDiscount").checked ? sub * 0.15 : 0;
-      const finalTotal = (sub - disc).toFixed(2);
-      document.getElementById("totalsBox").innerHTML =
-        `المجموع الفرعي: ${sub.toFixed(2)} JD<br/>الخصم: -${disc.toFixed(2)} JD<br/>الإجمالي: ${finalTotal} JD`;
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
     }
 
-    function estimatePrepTime() {
-      if (cart.length <= 1) return "2–3 دقائق";
-      if (cart.length <= 3) return "4–5 دقائق";
-      return "6–7 دقائق";
+    function updateCartUI() {
+      document.getElementById("cart-count").textContent = cart.length;
+      const itemsDiv = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        itemsDiv.innerHTML = "<p>السلة فارغة حالياً.</p>";
+      } else {
+        itemsDiv.innerHTML = cart.map((item, idx) => `
+          <div class="cart-item">
+            <span>${item.name} - ${item.price.toFixed(2)} JD</span>
+            <button class="btn-remove" onclick="removeFromCart(${idx})">حذف</button>
+          </div>
+        `).join("");
+      }
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById("cart-total").textContent = total.toFixed(2);
     }
 
-    function submitOrder() {
-      const name = document.getElementById("customerName").value.trim();
-      if (!name) { alert(lang === "ar" ? "يرجى إدخال اسم صاحب الطلب" : "Please enter order name"); return; }
-      const selectedChips = Array.from(document.querySelectorAll("#allergyChips .chip.selected")).map(b => b.dataset.val);
-      const extraAllergy = document.getElementById("otherAllergy").value.trim();
-      const allergies = [...selectedChips, ...(extraAllergy ? [extraAllergy] : [])];
-      const orderNote = document.getElementById("orderNote").value.trim();
-      const orderNum = "BB-" + Math.floor(100 + Math.random() * 900);
-      const prep = estimatePrepTime();
-
-      closeModal("checkoutModal");
-      document.getElementById("confirmBody").innerHTML = `
-        <h3 style="margin-top:0; color:var(--burgundy);">تم تأكيد طلبك بنجاح</h3>
-        <p><strong>رقم الطلب:</strong> ${orderNum}</p>
-        <p><strong>الطلب باسم:</strong> ${name}</p>
-        <p><strong>مدة التحضير المتوقعة:</strong> ${prep}</p>
-        <p><strong>الحساسيات:</strong> ${allergies.length ? allergies.join("، ") : "لا يوجد"}</p>
-        ${orderNote ? `<p><strong>ملاحظات عامة:</strong> ${orderNote}</p>` : ""}
-        <button class="btn btn-burgundy" style="width:100%; margin-top:10px;" onclick="resetKiosk()">طلب جديد</button>
-      `;
-      document.getElementById("confirmModal").classList.add("show");
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
     }
 
-    function resetKiosk() {
+    function checkout() {
+      if (cart.length === 0) return;
+      document.getElementById("order-number").textContent = "#" + Math.floor(100 + Math.random() * 900);
+      showScreen("confirm-screen");
+    }
+
+    function resetOrder() {
       cart = [];
-      document.getElementById("customerName").value = "";
-      document.getElementById("otherAllergy").value = "";
-      document.getElementById("orderNote").value = "";
-      document.getElementById("studentDiscount").checked = false;
-      document.querySelectorAll("#allergyChips .chip").forEach(c => c.classList.remove("selected"));
-      updateMiniCart();
-      closeModal("confirmModal");
+      updateCartUI();
+      showScreen("welcome-screen");
     }
 
-    function closeModal(id) { document.getElementById(id).classList.remove("show"); }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 1800);
-    }
-
-    document.querySelectorAll("#allergyChips .chip").forEach(btn => {
-      btn.addEventListener("click", () => btn.classList.toggle("selected"));
-    });
-
-    renderCats();
     renderMenu();
+    updateCartUI();
   </script>
 </body>
 </html>
